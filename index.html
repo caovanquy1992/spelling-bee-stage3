@@ -25,7 +25,7 @@
   h2 { color: #1F4E79; font-size: 20px; margin: 0 0 8px; }
   .card { border: 2px solid #D6E2EF; border-radius: 14px; padding: 14px; margin: 12px 0; }
   .label { display: block; font-size: 15px; color: #555; margin-bottom: 6px; }
-  .sets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   button {
     font: inherit; cursor: pointer; border-radius: 12px; border: 2px solid #1F4E79;
     background: #fff; color: #1F4E79; min-height: 52px; padding: 10px 16px;
@@ -33,9 +33,9 @@
   }
   button:disabled { opacity: .4; cursor: default; }
   button.primary { background: #1F4E79; color: #fff; }
-  button.set { flex: 1 1 28%; font-size: 18px; }
+  button.set { font-size: 15px; padding: 8px 4px; min-height: 46px; white-space: nowrap; }
   button.set.on { background: #1F4E79; color: #fff; }
-  button.tricky { flex: 1 1 100%; }
+  button.tricky { grid-column: 1 / -1; font-size: 16px; }
   .modes { display: flex; gap: 8px; margin-top: 10px; }
   .modes button { flex: 1 1 50%; }
   .modes button.on { background: #1F4E79; color: #fff; }
@@ -78,6 +78,11 @@
   .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 8px; flex-wrap: wrap; }
   .footer button { min-height: 44px; font-size: 15px; border-color: #9FB3C8; color: #555; }
   .footer .brand { color: #777; font-size: 14px; }
+  .wordpic {
+    display: block; width: 100%; max-width: 300px; max-height: 170px; aspect-ratio: 16 / 10;
+    object-fit: cover; margin: 6px auto 8px; border-radius: 12px;
+    border: 2px solid #D6E2EF; background: #F4F8FC;
+  }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -89,7 +94,7 @@
       <div class="brand-name">Mister Quý English Classes</div>
     </div>
     <h1>Stage 3 Spelling Bee Practice</h1>
-    <p class="sub">50 words across Sets A–E for winter-break practice.</p>
+    <p class="sub">100 words across Sets A–J for winter-break practice.</p>
   </header>
 
   <div class="card">
@@ -105,6 +110,7 @@
   <div class="card" id="studyCard">
     <h2 id="studyTitle">Study</h2>
     <p class="count" id="studyCount"></p>
+    <img class="wordpic" id="studyPic" alt="" hidden>
     <div class="bigword" id="studyWord"></div>
     <p class="sentence" id="studySentence"></p>
     <button type="button" class="primary listen" id="studyListen">Listen</button>
@@ -120,6 +126,7 @@
   <div class="card" id="practiceCard" hidden>
     <h2 id="practiceTitle">Practice</h2>
     <p class="count" id="practiceCount"></p>
+    <img class="wordpic" id="practicePic" alt="" hidden>
     <p class="sentence" style="text-align:left">Press Listen, then spell the word.</p>
     <button type="button" class="primary listen" id="practiceListen">Listen</button>
 
@@ -200,10 +207,70 @@
       ["planet", "We must look after our planet."], ["bottle", "Please recycle the plastic bottle."], ["plastic", "Plastic bags are bad for the sea."],
       ["machine", "This machine can write poems."], ["inventor", "The inventor made a new toy."], ["scientist", "The scientist works in a lab."],
       ["invention", "The invention helps the planet."]
+    ],
+    F: [
+      ["team", "Our team won the football game."],
+      ["rock", "The lizard is on the rock."],
+      ["gift", "I got a gift for my birthday."],
+      ["leaf", "The leaf is green and yellow."],
+      ["wheel", "The car has four wheels."],
+      ["riddle", "Can you solve this riddle?"],
+      ["dragon", "The dragon has big wings."],
+      ["healthy", "Fruit and vegetables are healthy."],
+      ["skeleton", "The skeleton has many bones."],
+      ["grandfather", "My grandfather is my dad's father."]
+    ],
+    G: [
+      ["cake", "We ate a big chocolate cake."],
+      ["frog", "The frog can jump high."],
+      ["rope", "The children are skipping with a rope."],
+      ["claw", "The cat has sharp claws."],
+      ["shape", "A circle is a round shape."],
+      ["button", "Press the red button."],
+      ["secret", "Please don't tell my secret."],
+      ["pattern", "The butterfly has a pretty pattern."],
+      ["treasure", "The pirates found the treasure."],
+      ["dangerous", "Crocodiles are dangerous animals."]
+    ],
+    H: [
+      ["mask", "She is wearing a mask."],
+      ["bone", "The dog has a big bone."],
+      ["hump", "The camel has a hump."],
+      ["heart", "Your heart pumps blood."],
+      ["groom", "The groom wears a smart suit."],
+      ["throat", "My throat hurts when I have a cold."],
+      ["candle", "There is a candle on the cake."],
+      ["recycle", "We recycle paper and plastic."],
+      ["dinosaur", "The dinosaur lived millions of years ago."],
+      ["engineer", "The engineer builds bridges."]
+    ],
+    I: [
+      ["code", "The children write a secret code."],
+      ["skin", "Your skin protects your body."],
+      ["skip", "The girls skip in the playground."],
+      ["metal", "The spoon is made of metal."],
+      ["sharp", "The knife is very sharp."],
+      ["screen", "The screen on my tablet is bright."],
+      ["fossil", "We found a fossil in the rock."],
+      ["muscle", "Exercise makes your muscles strong."],
+      ["battery", "The torch needs a new battery."],
+      ["exercise", "I do exercise every morning."]
+    ],
+    J: [
+      ["wire", "The lamp has a long wire."],
+      ["clue", "The detective found a clue."],
+      ["robot", "The robot can walk and talk."],
+      ["brain", "Your brain helps you think."],
+      ["throw", "Throw the ball to me."],
+      ["giant", "The giant is very tall."],
+      ["useful", "A map is useful when you are lost."],
+      ["puzzle", "I like doing a jigsaw puzzle."],
+      ["oasis", "There is an oasis in the desert."],
+      ["temperature", "The temperature is very high today."]
     ]
   };
   var NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-  var SET_IDS = ["A", "B", "C", "D", "E"];
+  var SET_IDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
   var ALL = [];
   SET_IDS.forEach(function (s) {
     SETS[s].forEach(function (pair, i) {
@@ -320,6 +387,21 @@
     }
   }
 
+  /* ---------- word pictures ---------- */
+  function setPic(id, w) {
+    var img = $(id);
+    var src = w ? "img/" + w.word + ".webp" : null;
+    img.onerror = function () { img.hidden = true; };
+    if (src) {
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+      img.alt = "";
+      img.hidden = false;
+    } else {
+      img.removeAttribute("src");
+      img.hidden = true;
+    }
+  }
+
   /* ---------- study ---------- */
   function hideInSentence(sentence, word) {
     return sentence.replace(new RegExp(word, "gi"), "______");
@@ -329,6 +411,7 @@
     $("studyTitle").textContent = "Study · " + setLabel();
     if (!w) return;
     $("studyCount").textContent = "Word " + (index + 1) + " of " + list.length + (pick === "tricky" ? " · from Set " + w.set : "");
+    setPic("studyPic", w);
     var bw = $("studyWord");
     if (showWord) { bw.textContent = w.word; bw.className = "bigword"; }
     else { bw.textContent = w.word.split("").map(function () { return "_"; }).join(" "); bw.className = "bigword hidden"; }
@@ -372,9 +455,11 @@
     $("practiceTitle").textContent = "Practice · " + setLabel();
     if (!w) {
       $("practiceCount").textContent = "";
+      setPic("practicePic", null);
       return;
     }
     $("practiceCount").textContent = "Word " + (index + 1) + " of " + list.length + (pick === "tricky" ? " · from Set " + w.set : "");
+    setPic("practicePic", w);
     $("practicePrev").disabled = index === 0;
     $("practiceNext").disabled = index >= list.length - 1;
     var correct = 0, done = 0;
