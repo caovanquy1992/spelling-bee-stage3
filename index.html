@@ -168,7 +168,7 @@
       <div class="brand-name">Mister Quý English Classes</div>
     </div>
     <h1>Stage 3 Spelling Bee Practice</h1>
-    <p class="sub">100 words across Sets A–J for winter-break practice.</p>
+    <p class="sub">150 words across Sets A–O for winter-break practice.</p>
   </header>
 
   <div class="card">
@@ -387,17 +387,77 @@
       ["puzzle", "I like doing a jigsaw puzzle."],
       ["oasis", "There is an oasis in the desert."],
       ["temperature", "The temperature is very high today."]
+    ],
+    K: [
+      ["owl", "The owl sleeps in the day and hunts at night."],
+      ["dry", "The desert is hot and dry."],
+      ["warm", "Wear a warm coat in winter."],
+      ["tidy", "My bedroom is clean and tidy."],
+      ["baker", "The baker makes fresh bread every morning."],
+      ["ladder", "The firefighter climbed up the ladder."],
+      ["reptile", "A snake is a reptile."],
+      ["impolite", "It is impolite to push in a queue."],
+      ["February", "February is the second month of the year."],
+      ["architect", "The architect designs new buildings."]
+    ],
+    L: [
+      ["bat", "The bat flies at night."],
+      ["cold", "It is cold outside, so wear a jacket."],
+      ["meal", "Dinner is my favourite meal of the day."],
+      ["heat", "Heat the soup in a pan."],
+      ["gecko", "The gecko can climb up a wall."],
+      ["stairs", "We walk up the stairs to our classroom."],
+      ["doctor", "The doctor helps sick people."],
+      ["unlucky", "I was unlucky and lost my pencil."],
+      ["necklace", "My mum wears a gold necklace."],
+      ["rattlesnake", "The rattlesnake lives in the desert."]
+    ],
+    M: [
+      ["win", "Our team wants to win the match."],
+      ["cell", "A cell is a very small part of a living thing."],
+      ["sunny", "It is sunny today, so we can play outside."],
+      ["happy", "The children are happy on their birthday."],
+      ["elbow", "I hurt my elbow when I fell off my bike."],
+      ["weather", "The weather is cold and windy today."],
+      ["patient", "Please be patient and wait for your turn."],
+      ["musician", "The musician plays the piano beautifully."],
+      ["continent", "Africa is a very big continent."],
+      ["photographer", "The photographer takes pictures of animals."]
+    ],
+    N: [
+      ["bear", "The bear is big and strong."],
+      ["push", "Push the door to open it."],
+      ["rainy", "Take an umbrella on a rainy day."],
+      ["lucky", "I was lucky to find my lost key."],
+      ["solve", "Can you solve this maths problem?"],
+      ["design", "We design a new toy in class."],
+      ["untidy", "His bedroom is messy and untidy."],
+      ["waterhole", "The animals drink water at the waterhole."],
+      ["eyelashes", "Her eyelashes are long and dark."],
+      ["granddaughter", "My granddaughter visits me every Sunday."]
+    ],
+    O: [
+      ["left", "Turn left at the traffic lights."],
+      ["pull", "Pull the rope to ring the bell."],
+      ["windy", "It is windy, so the trees are moving."],
+      ["spine", "The cactus has a sharp spine."],
+      ["polite", "It is polite to say please and thank you."],
+      ["opposite", "The bank is opposite the school."],
+      ["rectangle", "A rectangle has four sides."],
+      ["pollution", "Air pollution is bad for our health."],
+      ["September", "September is the ninth month of the year."],
+      ["assignment", "I finished my English assignment at home."]
     ]
   };
   var NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-  var SET_IDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+  var SET_IDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
   var ALL = [];
   SET_IDS.forEach(function (s) {
     SETS[s].forEach(function (pair, i) {
       var nn = (i + 1 < 10 ? "0" : "") + (i + 1);
       ALL.push({
         key: s + (i + 1), set: s, n: i + 1, word: pair[0], sentence: pair[1],
-        file: "audio/Set" + s + "_" + nn + "_" + pair[0] + ".mp3",
+        file: "audio/Set" + s + "_" + nn + "_" + pair[0].toLowerCase() + ".mp3",
         speak: "Number " + NUMBERS[i] + ". " + pair[0] + ". " + pair[1] + " " + pair[0] + "."
       });
     });
@@ -510,7 +570,7 @@
   /* ---------- word pictures ---------- */
   function setPic(id, w) {
     var img = $(id);
-    var src = w ? "img/" + w.word + ".webp" : null;
+    var src = w ? "img/" + w.word.toLowerCase() + ".webp" : null;
     img.onerror = function () { img.hidden = true; };
     if (src) {
       if (img.getAttribute("src") !== src) img.setAttribute("src", src);
@@ -607,7 +667,7 @@
     var typed = $("answer").value.trim().toLowerCase().replace(/\s+/g, "");
     if (!typed) return;
     var fb = $("feedback");
-    if (typed === w.word) {
+    if (typed === w.word.toLowerCase()) {
       var wasTricky = pick === "tricky";
       record(w, true);
       fb.innerHTML = '<div class="feedback ok">Correct! Well done.</div>' +
@@ -623,7 +683,7 @@
       var extra = "";
       if (typed.length < w.word.length) extra = " The word has " + w.word.length + " letters.";
       if (typed.length > w.word.length) extra = " Crossed-out letters are extra.";
-      fb.innerHTML = '<div class="feedback bad">Try again.</div><div class="letters">' + letterDiff(typed, w.word) +
+      fb.innerHTML = '<div class="feedback bad">Try again.</div><div class="letters">' + letterDiff(typed, w.word.toLowerCase()) +
         '</div><div class="small">Green letters are right. Red letters are wrong.' + extra + "</div>";
     }
     renderSets();
@@ -950,7 +1010,7 @@
       if (!inp) return;
       inp.disabled = true;
       inp.classList.remove("hinted");
-      inp.classList.add(inp.value.toLowerCase() === w.word.charAt(i) ? "good" : "bad");
+      inp.classList.add(inp.value.toLowerCase() === w.word.charAt(i).toLowerCase() ? "good" : "bad");
     });
     var fb = $("missingFeedback");
     if (miss.right) {
@@ -978,7 +1038,7 @@
       try { empty[0].focus({ preventScroll: true }); } catch (e) { empty[0].focus(); }
       return;
     }
-    var right = miss.blanks.every(function (i) { return miss.inputs[i].value.toLowerCase() === w.word.charAt(i); });
+    var right = miss.blanks.every(function (i) { return miss.inputs[i].value.toLowerCase() === w.word.charAt(i).toLowerCase(); });
     miss.checked = true;
     miss.right = right;
     gameRecord("missing", w, right);
@@ -992,7 +1052,7 @@
     var target = null;
     for (var k = 0; k < ins.length; k++) {
       var i = Number(ins[k].getAttribute("data-pos"));
-      if (!ins[k].value || ins[k].value.toLowerCase() !== w.word.charAt(i)) { target = ins[k]; break; }
+      if (!ins[k].value || ins[k].value.toLowerCase() !== w.word.charAt(i).toLowerCase()) { target = ins[k]; break; }
     }
     if (!target) return;
     var pos = Number(target.getAttribute("data-pos"));
@@ -1054,7 +1114,7 @@
       b.setAttribute("aria-label", t ? "Letter " + t.letter + ", tap to remove" : "Empty space " + (s + 1));
       if (tiles.checked) {
         b.disabled = true;
-        if (t) b.classList.add(t.letter === w.word.charAt(s) ? "good" : "bad");
+        if (t) b.classList.add(t.letter.toLowerCase() === w.word.charAt(s).toLowerCase() ? "good" : "bad");
         else b.classList.add("bad");
       } else if (!t) {
         b.disabled = true;
@@ -1129,7 +1189,7 @@
       $("tilesFeedback").innerHTML = '<div class="small">Use all the letters first.</div>';
       return;
     }
-    var right = tilesAnswer() === w.word;
+    var right = tilesAnswer().toLowerCase() === w.word.toLowerCase();
     tiles.checked = true;
     tiles.right = right;
     gameRecord("tiles", w, right);
@@ -1175,7 +1235,7 @@
     if (e.key && e.key.length === 1 && /[a-z]/i.test(e.key)) {
       var ch = e.key.toLowerCase();
       for (var i = 0; i < tiles.bank.length; i++) {
-        if (!tiles.bank[i].used && tiles.bank[i].letter === ch) { e.preventDefault(); placeTile(tiles.bank[i].id); return; }
+        if (!tiles.bank[i].used && tiles.bank[i].letter.toLowerCase() === ch.toLowerCase()) { e.preventDefault(); placeTile(tiles.bank[i].id); return; }
       }
     }
   });
