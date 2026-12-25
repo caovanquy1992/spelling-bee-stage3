@@ -271,7 +271,6 @@
       <div class="tilebank" id="tilesBank" aria-label="Letters"></div>
       <div class="row">
         <button type="button" id="tilesClear">Clear</button>
-        <button type="button" id="tilesShuffle">Shuffle</button>
         <button type="button" class="primary" id="tilesCheck">Check</button>
       </div>
       <div class="gamefb" id="tilesFeedback" aria-live="polite"></div>
@@ -1120,14 +1119,6 @@
     $("tilesFeedback").innerHTML = "";
     drawTiles(gameWord("tiles"));
   }
-  function shuffleTiles() {
-    if (tiles.checked) return;
-    var free = tiles.bank.filter(function (t) { return !t.used; });
-    var used = tiles.bank.filter(function (t) { return t.used; });
-    shuffleArr(free);
-    tiles.bank = free.concat(used);
-    drawTiles(gameWord("tiles"));
-  }
   function tilesAnswer() {
     return tiles.slots.map(function (id) { return id === null ? "" : tileById(id).letter; }).join("");
   }
@@ -1156,7 +1147,6 @@
     setPic("tilesPic", w);
     drawTiles(w);
     $("tilesClear").disabled = tiles.checked;
-    $("tilesShuffle").disabled = tiles.checked;
     $("tilesCheck").disabled = tiles.checked;
     var fb = $("tilesFeedback");
     if (tiles.checked) {
@@ -1263,7 +1253,6 @@
   $("missingNext").onclick = function () { gameNext("missing"); };
   $("tilesCheck").onclick = checkTiles;
   $("tilesClear").onclick = clearTiles;
-  $("tilesShuffle").onclick = shuffleTiles;
   $("tilesNext").onclick = function () { gameNext("tiles"); };
   $("practiceListen").onclick = function () { playWord(currentList()[index]); };
   $("toggleWord").onclick = function () { showWord = !showWord; render(); };
